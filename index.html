@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manisha Naik | Web Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b, #0f172a);
+            background-size: 400% 400%;
+            animation: bg 10s ease infinite;
+            color: #fff;
+            overflow-x: hidden
+        }
+
+        @keyframes bg {
+            0% {
+                background-position: 0% 50%
+            }
+
+            50% {
+                background-position: 100% 50%
+            }
+
+            100% {
+                background-position: 0% 50%
+            }
+        }
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, .75);
+            padding: 14px 8%;
+            z-index: 1000
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 20px;
+            color: #38bdf8
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 500;
+            transition: .3s
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8
+        }
+
+        .menu-toggle {
+            width: 28px;
+            height: 22px;
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer
+        }
+
+        .menu-toggle span {
+            height: 3px;
+            background: #fff;
+            border-radius: 5px;
+            transition: .4s
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px)
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px)
+        }
+
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 240px;
+            height: 100vh;
+            background: #0f172a;
+            padding: 80px 25px;
+            transition: .5s
+        }
+
+        .mobile-nav.active {
+            left: 0
+        }
+
+        .mobile-nav a {
+            display: block;
+            margin: 18px 0;
+            text-decoration: none;
+            color: #fff;
+            font-size: 17px
+        }
+
+        section {
+            padding: 80px 8%
+        }
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 600px
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 800
+        }
+
+        .typing {
+            color: #38bdf8
+        }
+
+        .hero p {
+            margin-top: 15px;
+            line-height: 1.6;
+            color: #cbd5e1
+        }
+
+        .btn {
+            margin-top: 18px;
+            padding: 8px 20px;
+            border-radius: 25px;
+            background: #38bdf8;
+            color: #000;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center
+        }
+
+        .hero-image img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #38bdf8;
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.4);
+            transition: .4s;
+        }
+
+        .hero-image img:hover {
+            transform: scale(1.05)
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 35px;
+            font-weight: 700
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px
+        }
+
+        .card {
+            background: rgba(255, 255, 255, .05);
+            backdrop-filter: blur(12px);
+            padding: 20px;
+            border-radius: 16px;
+            transition: .4s
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(56, 189, 248, .12)
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 15px
+        }
+
+        .skill {
+            background: rgba(255, 255, 255, .06);
+            padding: 12px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: .3s
+        }
+
+        .skill:hover {
+            background: #38bdf8;
+            color: #000
+        }
+
+        form {
+            max-width: 450px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        input,
+        textarea {
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14px
+        }
+
+        button {
+            padding: 9px;
+            border: none;
+            border-radius: 25px;
+            background: #38bdf8;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #0f172a;
+            margin-top: 40px;
+            color: #94a3b8
+        }
+
+        .social {
+            margin-top: 12px
+        }
+
+        .social a {
+            color: #fff;
+            margin: 0 10px;
+            font-size: 18px;
+            transition: .3s
+        }
+
+        .social a:hover {
+            color: #38bdf8
+        }
+
+        @media(max-width:768px) {
+            .nav-links {
+                display: none
+            }
+
+            .menu-toggle {
+                display: flex
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center
+            }
+
+            .hero h1 {
+                font-size: 34px
+            }
+
+            .hero-image img {
+                width: 220px;
+                height: 220px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">Manisha Naik</div>
+            <div class="menu-toggle" id="toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="mobile-nav" id="mobileNav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Hello, I'm Manisha</h1>
+            <h1><span class="typing"></span></h1>
+            <p>Passionate Full Stack Developer specializing in building scalable web applications using Python, Django
+                and modern front-end technologies. Focused on performance, clean UI and seamless user experience.</p>
+            <a href="#projects" class="btn">Explore Work</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="profile.jpeg" alt="Manisha Profile">
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Professional Profile</h2>
+        <div class="card">
+            <p>Bengaluru, Karnataka</p>
+            <p>Master of Computer Applications (MCA)</p>
+            <p>Full-stack developer skilled in Python, Django, React and database integration. Strong focus on
+                scalability, performance and structured UI engineering.</p>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">Key Projects</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h4>Hepatitis Prediction System</h4>
+                <p>Machine Learning based disease prediction using SVM and Django.</p>
+            </div>
+            <div class="card">
+                <h4>Sales Forecasting System</h4>
+                <p>Trend forecasting with data-driven visualization dashboards.</p>
+            </div>
+            <div class="card">
+                <h4>BookMyShow Clone</h4>
+                <p>Responsive movie booking platform with MySQL integration.</p>
+            </div>
+            <div class="card">
+                <h4>Online Bus Booking</h4>
+                <p>Real-time seat selection and booking interface.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="section-title">Technical Expertise</h2>
+        <div class="skill-grid">
+            <div class="skill">Python</div>
+            <div class="skill">Django</div>
+            <div class="skill">React</div>
+            <div class="skill">HTML5</div>
+            <div class="skill">CSS3</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">MySQL</div>
+            <div class="skill">SQLite</div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <form>
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 Manisha Naik | Web Developer</p>
+        <div class="social">
+            <a href="https://github.com/Manisha736" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/manisha-naik-756b59278" target="_blank"><i
+                    class="fab fa-linkedin"></i></a>
+            <a href="mailto:manishan657@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById("toggle")
+        const mobileNav = document.getElementById("mobileNav")
+        toggle.onclick = function () {
+            toggle.classList.toggle("active")
+            mobileNav.classList.toggle("active")
+        }
+        const words = ["Web Developer", "Full Stack Engineer", "Django Specialist"]
+        let i = 0, j = 0, current = "", isDeleting = false
+        function type() {
+            if (!isDeleting && j <= words[i].length) {
+                current = words[i].substring(0, j++)
+                document.querySelector(".typing").textContent = current
+            } else if (isDeleting && j >= 0) {
+                current = words[i].substring(0, j--)
+                document.querySelector(".typing").textContent = current
+            }
+            if (j == words[i].length) { isDeleting = true; setTimeout(type, 900); return }
+            if (isDeleting && j == 0) { isDeleting = false; i = (i + 1) % words.length }
+            setTimeout(type, isDeleting ? 50 : 110)
+        }
+        type()
+    </script>
+
+</body>
+
+</html>
